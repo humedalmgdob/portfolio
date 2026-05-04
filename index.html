@@ -9,12 +9,14 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body class="bg-black text-white font-sans antialiased overflow-x-hidden">
-
+    <!-- الشريط العلوي -->
     <header class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/10 transition-all">
-        <nav class="flex items-center justify-between px-6 py-4 max-w-6xl mx-auto">
+        <nav class="flex items-center justify-between px-6 py-4 max-w-6xl mx-auto relative z-50">
             <div class="text-white font-bold text-2xl tracking-wider">
                 <a href="#" data-i18n="hero_name">حُميد المجدوب</a><span class="text-emerald-500">.</span>
             </div>
+            
+            <!-- قائمة الكمبيوتر -->
             <ul class="hidden md:flex items-center gap-x-8 text-gray-300 font-medium">
                 <li><a href="#about" data-i18n="nav_about" class="hover:text-white transition">عني</a></li>
                 <li><a href="#services" data-i18n="nav_services" class="hover:text-white transition">الخدمات</a></li>
@@ -26,9 +28,23 @@
                     </button>
                 </li>
             </ul>
-            <button class="md:hidden text-white text-2xl">☰</button>
+
+            <!-- زر قائمة الجوال -->
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">☰</button>
         </nav>
+
+        <!-- قائمة الجوال (مخفية افتراضياً وتنزلق عند الضغط) -->
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 backdrop-blur-lg flex flex-col items-center justify-center gap-8 text-xl font-medium text-gray-300 transition-transform duration-300 translate-x-full md:hidden z-40">
+            <a href="#about" data-i18n="nav_about" class="mobile-link hover:text-white transition">عني</a>
+            <a href="#services" data-i18n="nav_services" class="mobile-link hover:text-white transition">الخدمات</a>
+            <a href="#work" data-i18n="nav_work" class="mobile-link hover:text-white transition">الأعمال</a>
+            <a href="#contact" data-i18n="nav_contact" class="mobile-link hover:text-white transition">تواصل</a>
+            <button onclick="toggleLanguage(); closeMobileMenu();" data-i18n="lang_btn" class="mt-4 text-lg text-white border border-white/30 px-8 py-2 rounded-lg hover:bg-white hover:text-black transition-colors">
+                English
+            </button>
+        </div>
     </header>
+
 
     <main class="relative min-h-screen flex items-center justify-center px-4 pt-20">
         <div class="absolute top-1/2 left-1/2 w-[300px] h-[300px] md:w-[500px] md:h-[500px] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-emerald-500/20 to-blue-500/20 blur-[100px] rounded-full pointer-events-none z-0"></div>
@@ -123,6 +139,36 @@
 
 
     </script>
+
+    <!-- سكريبت قائمة الجوال -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // فتح وإغلاق القائمة
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('translate-x-full');
+            // تغيير شكل الزر بين ☰ و ✕
+            if (mobileMenu.classList.contains('translate-x-full')) {
+                mobileMenuBtn.innerHTML = '☰';
+            } else {
+                mobileMenuBtn.innerHTML = '✕';
+            }
+        });
+
+        // إغلاق القائمة عند الضغط على أي رابط
+        function closeMobileMenu() {
+            mobileMenu.classList.add('translate-x-full');
+            mobileMenuBtn.innerHTML = '☰';
+        }
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+    </script>
+
+
 </body>
 </html>
 
